@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Athletes and Stress | Interactive Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .reading-panel h1 i {
+            color: #2c7da0;
+            font-size: 1.6rem;
+        }
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.65;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .section-letter {
+            font-weight: 800;
+            color: #2c7da0;
+            margin-right: 6px;
+            background: #eef4fa;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header span {
+            font-weight: 700;
+            color: #1f5068;
+            font-size: 0.85rem;
+        }
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+            font-size: 0.7rem;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .matching-table th, .matching-table td {
+            border: 1px solid #e2e9f0;
+            padding: 10px 6px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .matching-table th:first-child, .matching-table td:first-child {
+            text-align: left;
+            background: #fefaf0;
+            font-weight: 600;
+            width: 38%;
+        }
+        .matching-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            font-size: 0.7rem;
+        }
+        .radio-cell input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #2c9c6e;
+            margin: 0;
+        }
+        /* --- INLINE COMPLETION STYLE --- */
+        .completion-card {
+            background: #ffffff;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            border: 1px solid #eef2f8;
+            transition: all 0.2s;
+        }
+        .completion-card:hover {
+            border-color: #d0dee9;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .completion-sentence {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #1e2f3c;
+            line-height: 1.6;
+            display: inline;  /* Ensures everything stays inline */
+            white-space: normal;
+        }
+        .completion-sentence strong {
+            color: #2c7da0;
+            margin-right: 4px;
+        }
+        .inline-blank {
+            display: inline-block;
+            min-width: 110px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .inline-blank input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #d0dee9;
+            border-radius: 40px;
+            font-family: 'Inter', monospace;
+            font-size: 0.8rem;
+            background: #fefefe;
+            transition: 0.2s;
+            text-align: center;
+        }
+        .inline-blank input:focus {
+            outline: none;
+            border-color: #2c9c6e;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.1);
+        }
+        .inline-blank input:disabled {
+            background: #f5f7fb;
+            color: #5b7a9a;
+        }
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .multi-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 12px 0 8px;
+        }
+        .multi-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f9fbfe;
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1px solid #e2e9f0;
+            font-size: 0.78rem;
+            line-height: 1.4;
+        }
+        .multi-option input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #2c9c6e;
+            flex-shrink: 0;
+        }
+        .multi-option label {
+            font-weight: 500;
+            color: #1e2f3c;
+            cursor: pointer;
+        }
+        .selection-counter {
+            font-size: 0.65rem;
+            color: #2c7da0;
+            margin-top: 8px;
+            text-align: right;
+            font-weight: 500;
+        }
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+        }
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e2f3c;
+            color: #ffecb3;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            z-index: 2000;
+            animation: fadeOut 2s forwards;
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+        @media (max-width: 950px) {
+            .dashboard { flex-direction: column; }
+            .reading-panel, .quiz-panel { width: 100%; height: auto; border-right: none; }
+            body { overflow: auto; height: auto; }
+            .dashboard { height: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <span>IELTS ACADEMIC READING</span>
+            <i class="fas fa-heartbeat"></i>
+        </div>
+        <h1><i class="fas fa-brain"></i> Athletes and stress</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 14–26</span>
+        </div>
+        <p><span class="section-letter">A</span> It isn’t easy being a professional athlete. Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition. This is something that British tennis player Emma Raducanu wrote about on social media following her withdrawal from the 2021 Wimbledon tournament. Though the young player had been doing well in the tournament, she began having difficulty regulating her breathing and heart rate during a match, which she later attributed to ‘the accumulation of the excitement and the buzz’.</p>
+        <p><span class="section-letter">B</span> For athletes, some level of performance stress is almost unavoidable. But there are many different factors that dictate just how people’s minds and bodies respond to stressful events. Typically, stress is the result of an exchange between two factors: demands and resources. An athlete may feel stressed about an event if they feel the demands on them are greater than they can handle. These demands include the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury. Resources, on the other hand, are a person’s ability to cope with these demands. These include factors such as the competitor’s degree of confidence, how much they believe they can control the situation’s outcome, and whether they’re looking forward to the event or not.</p>
+        <p><span class="section-letter">C</span> Each new demand or change in circumstances affects whether a person responds positively or negatively to stress. Typically, the more resources a person feels they have in handling the situation, the more positive their stress response. This positive stress response is called a challenge state. But should the person feel there are too many demands placed on them, the more likely they are to experience a negative stress response – known as a threat state. Research shows that challenge states lead to good performance, while threat states lead to poorer performance. So, in Emma Raducanu’s case, a much larger audience, higher expectations and facing a more skilful opponent, may all have led her to feel there were greater demands being placed on her at Wimbledon – but she didn’t have the resources to tackle them. This led to her experiencing a threat response.</p>
+        <p><span class="section-letter">D</span> Our challenge and threat responses essentially influence how our body responds to stressful situations, as both affect the production of adrenaline and cortisol – also known as ‘stress hormones’. During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain. This increase of blood and decrease of pressure in the blood vessels has been consistently related to superior sport performance in everything from cricket batting, to golf putting and beyond football penalty taking. But during a threat state, cortisol inhibits the positive effect of adrenaline, resulting in tighter blood vessels, higher blood pressure, slower psychological responses, and a faster heart rate. In short, a threat state makes people more anxious – they make worse decisions and perform more poorly. In tennis players, cortisol has been associated with more unsuccessful serves and greater anxiety.</p>
+        <p><span class="section-letter">E</span> That said, anxiety is also a common experience for athletes when they’re under pressure. Anxiety can increase heart rate and perspiration, cause heart palpitations, muscle tremors and shortness of breath, as well as headaches, nausea, stomach pains, weakness and a desire to escape in more extreme cases. Anxiety can also reduce concentration and self-control and cause overthinking. The intensity with which a person experiences anxiety depends on the demands and resources they have. Anxiety may also manifest itself in the form of excitement or nervousness depending on the stress response. Negative stress responses can be damaging to both physical and mental health – and repeated episodes of anxiety coupled with negative responses can increase risk of heart disease and depression.</p>
+        <p><span class="section-letter">F</span> But there are many ways athletes can ensure they respond positively under pressure. Positive stress responses can be promoted through the language that they and others – such as coaches or parents – use. Psychologists can also help athletes change how they see their physiological responses – such as helping them see a higher heart rate as excitement, rather than nerves. Developing psychological skills, such as visualisation, can also help decrease physiological responses to threat. Visualisation may involve the athlete recreating a mental picture of a time when they performed well, or picturing themselves doing well in the future. This can help create a feeling of control over the stressful event. Recreating competitive pressure during training can also help athletes learn how to deal with stress. An example of this might be scoring athletes against their peers to create a sense of competition. This would increase the demands which players experience compared to a normal training session, while still allowing them to practise coping with stress.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ PANEL -->
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS
+    const CORRECT = {
+        q14: "D", q15: "F", q16: "A", q17: "C", q18: "F",
+        q19: "injury", q20: "serves", q21: "excitement", q22: "visualisation",
+        mc23_24: ["B", "D"],
+        mc25_26: ["A", "E"]
+    };
+
+    let user = {
+        q14: "", q15: "", q16: "", q17: "", q18: "",
+        q19: "", q20: "", q21: "", q22: "",
+        mc23_24: [],
+        mc25_26: []
+    };
+    let submitted = false;
+
+    function showMessage(text) {
+        let msgDiv = document.createElement('div');
+        msgDiv.className = 'toast-msg';
+        msgDiv.innerText = text;
+        document.body.appendChild(msgDiv);
+        setTimeout(() => { msgDiv.remove(); }, 2000);
+    }
+
+    function setupCheckboxLimit(groupId, maxSelections, userArrayName) {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        const checkboxes = group.querySelectorAll('input[type="checkbox"]');
+        const updateCounter = () => {
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            let counterSpan = group.parentNode.querySelector('.selection-counter');
+            if (!counterSpan) {
+                counterSpan = document.createElement('div');
+                counterSpan.className = 'selection-counter';
+                group.parentNode.appendChild(counterSpan);
+            }
+            counterSpan.innerText = `✓ ${checked} of ${maxSelections} selected`;
+            if (checked === maxSelections) counterSpan.style.color = "#2c9c6e";
+            else counterSpan.style.color = "#c97e00";
+        };
+        const handleChange = (e) => {
+            const cb = e.target;
+            const currentChecked = Array.from(checkboxes).filter(c => c.checked).length;
+            if (cb.checked && currentChecked > maxSelections) {
+                cb.checked = false;
+                showMessage(`You can only select ${maxSelections} options for this question.`);
+                const val = cb.value;
+                user[userArrayName] = user[userArrayName].filter(v => v !== val);
+            } else {
+                const val = cb.value;
+                if (cb.checked) {
+                    if (!user[userArrayName].includes(val)) user[userArrayName].push(val);
+                } else {
+                    user[userArrayName] = user[userArrayName].filter(v => v !== val);
+                }
+            }
+            updateCounter();
+        };
+        checkboxes.forEach(cb => {
+            cb.removeEventListener('change', handleChange);
+            cb.addEventListener('change', handleChange);
+        });
+        updateCounter();
+    }
+
+    function getExplanation(questionId, isCompletion = false, completionAnswer = null) {
+        const explanations = {
+            14: "Paragraph D explicitly mentions 'adrenaline and cortisol' – two chemical compounds (stress hormones) that affect performance.",
+            15: "Paragraph F lists several strategies: language used by coaches/parents, psychological skills (visualisation), recreating competitive pressure during training.",
+            16: "Paragraph A: Emma Raducanu wrote on social media about her withdrawal, attributing it to 'the accumulation of the excitement and the buzz'.",
+            17: "Paragraph C: 'Research shows that challenge states lead to good performance, while threat states lead to poorer performance' – direct link.",
+            18: "Paragraph F: 'the language that they and others – such as coaches or parents – use' indicates people who influence perception.",
+            19: "Paragraph B: 'any potential dangers such as injury' – the word needed is 'injury'.",
+            20: "Paragraph D: 'In tennis players, cortisol has been associated with more unsuccessful serves' → correct: 'serves'.",
+            21: "Paragraph F: 'helping them see a higher heart rate as excitement' → 'excitement'.",
+            22: "Paragraph F: 'Developing psychological skills, such as visualisation' → 'visualisation'.",
+            "23-24": "Paragraph A mentions symptoms (B). Paragraph C mentions aspects increasing stress: larger audience, higher expectations, skilful opponent (D).",
+            "25-26": "Paragraph E: 'intensity depends on demands and resources' (A); 'repeated episodes ... can increase risk of heart disease and depression' (E)."
+        };
+        if (isCompletion && completionAnswer) {
+            return explanations[questionId] || `Correct answer from passage: "${completionAnswer}".`;
+        }
+        return explanations[questionId] || "Refer to the relevant paragraph.";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let html = '';
+
+        // ----- QUESTIONS 14-18 Matching -----
+        const paragraphs = ['A','B','C','D','E','F'];
+        const matchItems = [
+            { num: 14, text: "reference to two chemical compounds which impact on performance" },
+            { num: 15, text: "examples of strategies for minimising the effects of stress" },
+            { num: 16, text: "how a sportsperson accounted for their own experience of stress" },
+            { num: 17, text: "study results indicating links between stress responses and performance" },
+            { num: 18, text: "mention of people who can influence how athletes perceive their stress responses" }
+        ];
+        html += `<div class="quiz-card">
+            <div class="section-title">📌 Questions 14–18</div>
+            <div class="instruction">Reading Passage has six paragraphs <strong>A-F</strong>. Which paragraph contains the following information? Write the correct letter. <strong>NB</strong> You may use any letter more than once.</div>
+            <table class="matching-table"><thead><tr><th>Question</th>${paragraphs.map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody>`;
+        for (let item of matchItems) {
+            html += `<tr><td class="question-cell"><strong>${item.num}.</strong> ${item.text}</td>`;
+            for (let p of paragraphs) {
+                const checked = (user[`q${item.num}`] === p);
+                html += `<td class="radio-cell"><input type="radio" name="q${item.num}" value="${p}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}></td>`;
+            }
+            html += `</tr>`;
+        }
+        html += `</tbody></table>`;
+        for (let item of matchItems) html += `<div id="exp-${item.num}" class="explanation-box"></div>`;
+        html += `</div>`;
+
+        // ----- QUESTIONS 19-22 (inline blanks, same line for Q22) -----
+        html += `<div class="quiz-card">
+            <div class="section-title">✍️ Questions 19–22</div>
+            <div class="instruction">Complete the sentences below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer. Write your answers in the blank space.</div>`;
+        
+        // Q19
+        html += `<div class="completion-card">
+            <div class="completion-sentence"><strong>19.</strong> Performance stress involves many demands on the athlete, for example, coping with the possible risk of 
+            <span class="inline-blank"><input type="text" id="comp-19" value="${escapeHtml(user.q19)}" ${submitted ? 'disabled' : ''}></span>.
+            </div><div id="exp-19" class="explanation-box"></div></div>`;
+        // Q20
+        html += `<div class="completion-card">
+            <div class="completion-sentence"><strong>20.</strong> Cortisol can cause tennis players to produce fewer good 
+            <span class="inline-blank"><input type="text" id="comp-20" value="${escapeHtml(user.q20)}" ${submitted ? 'disabled' : ''}></span>.
+            </div><div id="exp-20" class="explanation-box"></div></div>`;
+        // Q21
+        html += `<div class="completion-card">
+            <div class="completion-sentence"><strong>21.</strong> Psychologists can help athletes to view their physiological responses as the effect of a positive feeling such as 
+            <span class="inline-blank"><input type="text" id="comp-21" value="${escapeHtml(user.q21)}" ${submitted ? 'disabled' : ''}></span>.
+            </div><div id="exp-21" class="explanation-box"></div></div>`;
+        // Q22 - blank at beginning, then the rest of the sentence on the same line
+        html += `<div class="completion-card">
+            <div class="completion-sentence"><strong>22.</strong> 
+            <span class="inline-blank"><input type="text" id="comp-22" value="${escapeHtml(user.q22)}" ${submitted ? 'disabled' : ''}></span> is an example of a psychological technique which can reduce an athlete’s stress responses.
+            </div><div id="exp-22" class="explanation-box"></div></div>`;
+        html += `</div>`;
+
+        // ----- QUESTIONS 23-24 (Emma Raducanu) -----
+        const radOptions = [
+            { letter: "A", text: "the stage at which she dropped out of the tournament" },
+            { letter: "B", text: "symptoms of her performance stress at the tournament" },
+            { letter: "C", text: "measures which she had taken to manage her stress levels" },
+            { letter: "D", text: "aspects of the Wimbledon tournament which increased her stress levels" },
+            { letter: "E", text: "reactions to her social media posts about her experience at Wimbledon" }
+        ];
+        html += `<div class="quiz-card">
+            <div class="section-title">🔖 Questions 23 & 24</div>
+            <div class="instruction">Choose <strong>TWO</strong> letters, <strong>A-E</strong>. Which TWO facts about Emma Raducanu’s withdrawal from the Wimbledon tournament are mentioned in the text?</div>
+            <div class="multi-group" id="group23">`;
+        for (let opt of radOptions) {
+            const checked = user.mc23_24.includes(opt.letter);
+            html += `<div class="multi-option">
+                <input type="checkbox" id="chk23_${opt.letter}" value="${opt.letter}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}>
+                <label for="chk23_${opt.letter}"><strong>${opt.letter}</strong> — ${opt.text}</label>
+            </div>`;
+        }
+        html += `</div><div id="exp-23-24" class="explanation-box"></div></div>`;
+
+        // ----- QUESTIONS 25-26 (anxiety, paragraph E) -----
+        const anxietyOptions = [
+            { letter: "A", text: "the factors which determine how severe it may be" },
+            { letter: "B", text: "how long it takes for its effects to become apparent" },
+            { letter: "C", text: "which of its symptoms is most frequently encountered" },
+            { letter: "D", text: "the types of athletes who are most likely to suffer from it" },
+            { letter: "E", text: "the harm that can result if athletes experience it too often" }
+        ];
+        html += `<div class="quiz-card">
+            <div class="section-title">🌍 Questions 25 & 26</div>
+            <div class="instruction">Choose <strong>TWO</strong> letters, <strong>A-E</strong>. Which TWO facts about anxiety are mentioned in Paragraph E of the text?</div>
+            <div class="multi-group" id="group25">`;
+        for (let opt of anxietyOptions) {
+            const checked = user.mc25_26.includes(opt.letter);
+            html += `<div class="multi-option">
+                <input type="checkbox" id="chk25_${opt.letter}" value="${opt.letter}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}>
+                <label for="chk25_${opt.letter}"><strong>${opt.letter}</strong> — ${opt.text}</label>
+            </div>`;
+        }
+        html += `</div><div id="exp-25-26" class="explanation-box"></div></div>`;
+
+        html += `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        container.innerHTML = html;
+
+        if (!submitted) {
+            // Matching radios
+            for (let i = 14; i <= 18; i++) {
+                document.querySelectorAll(`input[name="q${i}"]`).forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        if (e.target.checked) user[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            // Completion inputs
+            for (let i = 19; i <= 22; i++) {
+                const input = document.getElementById(`comp-${i}`);
+                if (input) {
+                    input.addEventListener('input', (e) => {
+                        user[`q${i}`] = e.target.value.trim();
+                    });
+                }
+            }
+            setupCheckboxLimit('group23', 2, 'mc23_24');
+            setupCheckboxLimit('group25', 2, 'mc25_26');
+            // sync initial checkboxes
+            const syncGroup = (groupId, userArrName) => {
+                const group = document.getElementById(groupId);
+                if (group) {
+                    const checkboxes = group.querySelectorAll('input[type="checkbox"]');
+                    const newArr = [];
+                    checkboxes.forEach(cb => { if (cb.checked) newArr.push(cb.value); });
+                    user[userArrName] = newArr;
+                }
+            };
+            syncGroup('group23', 'mc23_24');
+            syncGroup('group25', 'mc25_26');
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        const totalPossible = 13;
+
+        for (let i = 14; i <= 18; i++) {
+            const userAns = user[`q${i}`] || "";
+            const correct = CORRECT[`q${i}`];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${userAns || '—'} | Correct: ${correct}<br><br>📖 ${getExplanation(i)}`;
+                expDiv.classList.add('show');
+            }
+        }
+
+        for (let i = 19; i <= 22; i++) {
+            const userWord = (user[`q${i}`] || "").trim().toLowerCase();
+            const correctWord = CORRECT[`q${i}`].toLowerCase();
+            const isCorrect = (userWord === correctWord);
+            if (isCorrect) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userDisplay = user[`q${i}`] || "(empty)";
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: "${userDisplay}" | Correct: "${CORRECT[`q${i}`]}"<br><br>📖 ${getExplanation(i, true, CORRECT[`q${i}`])}`;
+                expDiv.classList.add('show');
+            }
+        }
+
+        // MC 23-24
+        const selected23 = user.mc23_24;
+        const correctSet23 = new Set(CORRECT.mc23_24);
+        let score23 = 0;
+        for (let letter of selected23) if (correctSet23.has(letter)) score23++;
+        totalScore += score23;
+        const exp23Div = document.getElementById('exp-23-24');
+        if (exp23Div) {
+            let feedback = `You selected: ${selected23.length ? selected23.join(', ') : 'none'}. Correct: B and D. `;
+            if (score23 === 2) feedback += `Perfect!`;
+            else if (score23 === 1) feedback += `1 correct.`;
+            else feedback += `None correct.`;
+            exp23Div.innerHTML = `<strong>Score: ${score23}/2</strong><br>${feedback}<br><br>📖 ${getExplanation("23-24")}`;
+            exp23Div.classList.add('show');
+        }
+
+        // MC 25-26
+        const selected25 = user.mc25_26;
+        const correctSet25 = new Set(CORRECT.mc25_26);
+        let score25 = 0;
+        for (let letter of selected25) if (correctSet25.has(letter)) score25++;
+        totalScore += score25;
+        const exp25Div = document.getElementById('exp-25-26');
+        if (exp25Div) {
+            let feedback = `You selected: ${selected25.length ? selected25.join(', ') : 'none'}. Correct: A and E. `;
+            if (score25 === 2) feedback += `Perfect!`;
+            else if (score25 === 1) feedback += `1 correct.`;
+            else feedback += `None correct.`;
+            exp25Div.innerHTML = `<strong>Score: ${score25}/2</strong><br>${feedback}<br><br>📖 ${getExplanation("25-26")}`;
+            exp25Div.classList.add('show');
+        }
+
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / ${totalPossible}`;
+        document.querySelectorAll('input, button, textarea, select').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const sb = document.getElementById('submitBtn');
+        if (sb) sb.disabled = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        user = {
+            q14: "", q15: "", q16: "", q17: "", q18: "",
+            q19: "", q20: "", q21: "", q22: "",
+            mc23_24: [],
+            mc25_26: []
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    function escapeHtml(str) { 
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m){
+            if(m==='&') return '&amp;';
+            if(m==='<') return '&lt;';
+            if(m==='>') return '&gt;';
+            return m;
+        });
+    }
+
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetQuiz);
+    renderQuiz();
+</script>
+</body>
+</html>
